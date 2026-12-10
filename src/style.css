@@ -477,3 +477,46 @@ a { color: var(--accent); }
 .collapsible summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .collapsible summary h2 { margin: 0; }
 .collapsible-body { padding: 0 16px 16px; }
+
+/* ---- Team lead additions ---- */
+.tag.blocked { color: var(--danger); border-color: var(--danger); font-weight: 600; }
+.item-actions { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+.item-actions button.link { min-height: 0; padding: 2px 6px; font-size: 0.8rem; }
+.todo-list .done .tag { opacity: 0.6; }
+
+.team-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.team-list li { border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.team-head { display: flex; align-items: center; gap: 8px; }
+.team-head strong { flex: 1; }
+.team-head button.icon { border: none; min-height: 26px; width: 26px; color: var(--muted); }
+.load {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  margin: 8px 0 4px;
+}
+.load .fill { height: 100%; background: var(--accent); border-radius: 999px; }
+.load .fill.over { background: var(--danger); }
+.one-on-one { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-top: 8px; }
+.one-on-one label { display: flex; flex-direction: column; gap: 2px; flex: 1 1 130px; color: var(--muted); }
+.one-on-one input { min-height: 32px; padding: 4px 8px; }
+.one-on-one .tag { margin-left: 0; align-self: center; }
+
+.attention-group { margin-bottom: 12px; }
+.attention-group h3 { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+.attention-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+
+.review-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.review-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.review-list li.aging { border-color: var(--danger); }
+.review-list a { overflow-wrap: anywhere; }
+.review-list button.icon { border: none; color: #22a06b; min-height: 28px; width: 28px; }

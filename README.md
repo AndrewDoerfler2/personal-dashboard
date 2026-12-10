@@ -17,16 +17,19 @@ One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
 
 ## Cards
 
+Built for managing an engineering team's workload.
+
 - **Weather**: conditions, 5-day forecast, sunrise/sunset and 24-hour alerts (Open-Meteo, no API key).
 - **Calendar**: month view; events can repeat daily, on weekdays, or weekly.
-- **To do**: priorities and due dates; overdue items are flagged.
-- **Next 7 days**: upcoming events and due tasks in one list.
-- **Countdowns**: days until (or since) a date.
-- **Habits**: check off each day for the last 7 days.
-- **Quick notes**: pin the ones you want at the top.
-- **Bookmarks**: links to the sites you open daily.
+- **Action items**: team tasks with an owner, hours, priority, due date, and a blocked flag.
+- **Team workload**: roster with weekly capacity, planned hours against capacity, and 1:1 dates. Flags 1:1s that are overdue or missing.
+- **Attention this week**: blocked and overdue items, items due this week, 1:1s, and meetings.
+- **Review queue**: PRs or tickets waiting on you; marking one reviewed removes it.
+- **Milestones**: days until (or since) a release or deadline.
+- **Decisions & notes**: quick notes; pin the ones that matter.
+- **Team links**: bookmarks for dashboards, runbooks and tools.
 - **Learning** and **Routines**: read from published JSON files (see below).
-- **Completed this week**: to-dos finished per day.
+- **Shipped this week**: action items completed per day.
 
 Everything you enter is saved in this browser's local storage. Nothing is sent to a server.
 
@@ -49,8 +52,8 @@ Scheduled Claude routines publish to two files in `public/data/`. Committing a c
 ## Where things are
 
 ```
-src/App.jsx                    layout; owns the calendar and to-do state
-src/components/                one file per card
+src/App.jsx                    layout; owns calendar, action items and team roster
+src/components/                one file per card (Team, Attention, ReviewQueue, ...)
 src/storage.js                 the only place local data is saved
 src/hooks.js                   usePersistentState, useNow, useJsonFile
 src/recurrence.js              repeating calendar events

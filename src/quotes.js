@@ -1,16 +1,16 @@
 const QUOTES = [
-  'Well begun is half done.',
-  'Small steps, every day.',
-  'Simplicity is the ultimate sophistication.',
-  'Done is better than perfect.',
-  'The best time to start was yesterday. The next best time is now.',
-  'Focus on progress, not perfection.',
-  'What you do today can improve all your tomorrows.',
-  'Rest is part of the work.',
-  'Begin anywhere.',
-  'Curiosity keeps the mind young.',
-  'One task at a time.',
-  'Little by little, one travels far.',
+  'Make the work visible.',
+  "Protect your team's focus.",
+  'Decide, then communicate the decision.',
+  'Clear blockers before anything else.',
+  'Trust, then verify.',
+  'Ask what would make their week easier.',
+  'Speed comes from clarity.',
+  'Say the hard thing early.',
+  'Celebrate the small wins out loud.',
+  'Finish fewer things, well.',
+  'Your calendar is your real roadmap.',
+  'Hire for the next role, not this one.',
 ];
 
 // Same quote all day, a different one each day.

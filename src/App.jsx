@@ -1,16 +1,17 @@
-// Dashboard layout. Weather, the calendar and to-dos stay open; the smaller cards fold away.
-// Calendar and to-do state lives here so the summary cards stay in sync.
+// Team lead dashboard. Weather, the calendar and action items stay open; the rest fold away.
+// Calendar, action items and the team roster are shared here, so the cards stay in sync.
 import Bookmarks from './components/Bookmarks.jsx';
 import Calendar from './components/Calendar.jsx';
 import Collapsible from './components/Collapsible.jsx';
 import Countdowns from './components/Countdowns.jsx';
-import Habits from './components/Habits.jsx';
 import Learning from './components/Learning.jsx';
 import Notes from './components/Notes.jsx';
+import ReviewQueue from './components/ReviewQueue.jsx';
 import Routines from './components/Routines.jsx';
 import Stats from './components/Stats.jsx';
+import Team from './components/Team.jsx';
 import Todos from './components/Todos.jsx';
-import Upcoming from './components/Upcoming.jsx';
+import Attention from './components/Attention.jsx';
 import Weather from './components/Weather.jsx';
 import { usePersistentState, useNow } from './hooks.js';
 import { quoteForDay } from './quotes.js';
@@ -28,6 +29,7 @@ export default function App() {
   const today = toKey(now);
   const [events, setEvents] = usePersistentState('events', []);
   const [todos, setTodos] = usePersistentState('todos', []);
+  const [team, setTeam] = usePersistentState('team', []);
 
   const dateLine = now.toLocaleDateString(undefined, {
     weekday: 'long',
@@ -61,22 +63,25 @@ export default function App() {
         </div>
 
         <div className="col col-side">
-          <section className="card" aria-label="To do">
-            <Todos todos={todos} setTodos={setTodos} today={today} />
+          <section className="card" aria-label="Action items">
+            <Todos todos={todos} setTodos={setTodos} team={team} today={today} />
           </section>
-          <Collapsible title="Next 7 days">
-            <Upcoming events={events} todos={todos} today={today} />
+          <Collapsible title="Team workload">
+            <Team team={team} setTeam={setTeam} todos={todos} today={today} />
           </Collapsible>
-          <Collapsible title="Countdowns">
+          <Collapsible title="Attention this week">
+            <Attention events={events} todos={todos} team={team} today={today} />
+          </Collapsible>
+          <Collapsible title="Review queue">
+            <ReviewQueue />
+          </Collapsible>
+          <Collapsible title="Milestones">
             <Countdowns today={today} />
           </Collapsible>
-          <Collapsible title="Habits">
-            <Habits today={today} />
-          </Collapsible>
-          <Collapsible title="Quick notes">
+          <Collapsible title="Decisions & notes">
             <Notes />
           </Collapsible>
-          <Collapsible title="Bookmarks">
+          <Collapsible title="Team links">
             <Bookmarks />
           </Collapsible>
           <Collapsible title="Learning">
@@ -85,7 +90,7 @@ export default function App() {
           <Collapsible title="Routines">
             <Routines />
           </Collapsible>
-          <Collapsible title="Completed this week">
+          <Collapsible title="Shipped this week">
             <Stats todos={todos} today={today} />
           </Collapsible>
         </div>
